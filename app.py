@@ -44,15 +44,17 @@ def classify_style(style_num):
   s = str(style_num).strip()
   if s.upper().startswith("L-"):
     s = s[2:].strip()
-
+  if s.upper().startswith("BL-"):
+    s = s[3:].strip()
   s_upper = s.upper()
+  
   if s_upper.startswith("IGR"):
     return "ring"
-  elif s_upper.startswith("BR"):
+  elif s_upper.startswith("BR") or s_upper.startswith("BO"):
     return "bracelet"
   elif s_upper.startswith("B"):
     return "bangle"
-  elif s_upper.startswith("PN") or s_upper.startswith("NC"):
+  elif s_upper.startswith("PN") or s_upper.startswith("NC") or s_upper.startswith("P"):
     return "necklace_pendant"
   elif s_upper.startswith("R"):
     return "ring"
